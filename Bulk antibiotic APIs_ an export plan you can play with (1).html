@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bulk antibiotic APIs: an export plan you can play with</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4faf8;--ink:#10201c;--mut:#4f6a63;--band:#5fc9b3;--bandink:#10201c;--card:#fff;--line:#cfe3dd;--leaf:#0f7a5f;--leafbg:#dff3ec;--red:#b3261e;--redbg:#fde6e3;--sun:#fff0c9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1816;--ink:#e8f3ef;--mut:#a5c0b7;--band:#12372f;--bandink:#c6f0e4;--card:#16231f;--line:#2b4039;--leaf:#6fd9bb;--leafbg:#173028;--red:#ff9a92;--redbg:#3a1d1a;--sun:#33290f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1816;--ink:#e8f3ef;--mut:#a5c0b7;--band:#12372f;--bandink:#c6f0e4;--card:#16231f;--line:#2b4039;--leaf:#6fd9bb;--leafbg:#173028;--red:#ff9a92;--redbg:#3a1d1a;--sun:#33290f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,5vw,48px);text-wrap:balance}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}h3{font-size:20px;margin-bottom:4px}
+p{margin:0 0 10px}.small{font-size:14px;color:var(--mut)}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink)}.top .small{color:inherit;opacity:.8}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,44px);align-items:center}
+.hero p{font-size:18px;max-width:32em}
+.label{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:18px 20px;box-shadow:8px 8px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:10px}
+.brand{font-family:"Baloo 2";font-weight:800;font-size:25px;line-height:1}
+.stamp{flex:none;width:84px;height:84px;border-radius:50%;border:3px solid var(--leaf);color:var(--leaf);display:grid;place-items:center;text-align:center;font:800 13px/1.1 "Baloo 2";transform:rotate(-12deg)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.kv span{display:block;font-size:13px;color:var(--mut)}.kv b{font-family:"Baloo 2";font-size:21px;line-height:1.15}
+.kv b.big{font-size:clamp(24px,4vw,32px);color:var(--leaf)}.kv b.bad,.bad{color:var(--red)}.good{color:var(--leaf)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tabs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;background:var(--card)}
+.tabs a i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:var(--bandink);font-size:14px}
+.tabs a[aria-current=page]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.panel{display:none}.panel.on{display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box.sun{background:var(--sun)}.box.leaf{background:var(--leafbg)}.box.red{background:var(--redbg)}
+.ladder div{border-radius:10px;padding:10px 14px;margin-bottom:8px;background:var(--sun)}
+.ladder div:nth-child(2){margin-left:5%}.ladder div:nth-child(3){margin-left:10%;background:var(--leafbg)}.ladder div:nth-child(4){margin-left:15%;background:var(--ink);color:var(--bg)}
+.ladder b{font-family:"Baloo 2";font-size:20px;margin-right:8px}
+label.f{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 2px;font-weight:600}
+input[type=range]{flex:1;accent-color:var(--leaf);height:44px}
+input[type=number],select{font:16px Mukta,sans-serif;width:7.5em;padding:8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}select{width:100%}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--leaf)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.huge{font-family:"Baloo 2";font-weight:800;font-size:clamp(32px,6vw,50px);line-height:1;color:var(--leaf)}
+.out{font-family:"Baloo 2";font-weight:800}
+button{font:700 16px Mukta,sans-serif;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}button:hover{background:var(--ink);color:var(--bg)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mut)}tr.win td{background:var(--leafbg);font-weight:700}
+.chk{display:flex;gap:10px;align-items:center;padding:6px 0;font-weight:600}
+.pd{display:inline-block;width:64px;height:26px;border-radius:999px;border:3px solid var(--ink);margin-right:10px;transform:rotate(-18deg);background:linear-gradient(90deg,var(--ink) 50%,var(--card) 50%)}.pd.b{background:linear-gradient(90deg,var(--leaf) 50%,var(--card) 50%)}.pd.c{background:linear-gradient(90deg,#ffb71b 50%,var(--leaf) 50%)}
+.cap{flex:none;width:112px;height:44px;border-radius:999px;border:3px solid var(--ink);background:var(--card);overflow:hidden;transform:rotate(-12deg);position:relative}.cap i{position:absolute;inset:0 auto 0 0;width:0;background:var(--leaf);transition:width .3s}.cap:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid var(--ink)}
+.bar{display:inline-block;width:70px;height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;vertical-align:middle;background:var(--card)}.bar i{display:block;height:100%;background:var(--leaf)}
+tr[data-i]{cursor:pointer}tr[data-i]:hover td{background:var(--leafbg)}
+.chip{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;margin:3px 6px 3px 0;font-size:15px;font-weight:600;background:var(--leafbg)}
+.voy .ocean{fill:color-mix(in srgb,var(--band) 28%,var(--card))}.voy .gl{stroke:var(--line);stroke-width:1;fill:none}.voy .rt{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:.55}.voy .dn{fill:none;stroke:var(--leaf);stroke-width:5;stroke-linecap:round}
+.voy text{fill:var(--ink);font:700 21px Mukta,sans-serif}.voy .m{fill:var(--mut);font-size:17px;font-weight:600}.voy .pt{fill:var(--card);stroke:var(--ink);stroke-width:3}.voy .pt.on{fill:var(--leaf)}.voy .hb{fill:var(--sun);stroke:var(--ink);stroke-width:2}.voy .hb.x{fill:var(--red)}
+button.chip{font:700 15px Mukta,sans-serif;min-height:44px;padding:4px 14px;background:var(--card);color:var(--ink);cursor:pointer}button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style></head><body>
+<div class="band top"><div class="wrap hero">
+<div><p class="small">Trade Analytics · Session 8 · Dhruv Sharma, DM274024</p>
+<h1>Bulk antibiotic APIs: an export plan you can play with</h1><div aria-hidden="true" style="margin:14px 0 10px"><span class="pd"></span><span class="pd b"></span><span class="pd c"></span></div>
+<p>A working prototype of the six-step export business model. Change any number in the steps below and the batch label updates.</p>
+<p class="small">Market data: ITC Trade Map (HS 294190, 2025) and Market Access Map. Cost inputs are cross-checked against an Indian antibiotic API maker (step 5); the readiness checklist items are examples.</p>
+</div>
+<div class="label" aria-live="polite"><div class="hd"><div><div class="brand">Bulk antibiotic APIs</div><div class="small">Export plan · year 1 · HS 294190 (other antibiotics)</div></div><div class="cap" id="pill" role="img" aria-label="Ready for the border"><i id="pillfill"></i></div></div>
+<div class="g2" id="lab"></div></div></div></div>
+
+<div class="band"><div class="wrap">
+<nav class="tabs" id="tabs"></nav>
+
+<div class="panel" id="p-product"><h2>Step 1 · Find the product’s address</h2>
+<div class="cols"><div class="ladder">
+<div><b>29</b>Organic chemicals · chapter</div><div><b>2941</b>Antibiotics · heading</div>
+<div><b>2941.90</b>Other antibiotics · same in every country (Trade Map, MacMap)</div>
+<div><b>National lines</b>8 to 10 digits, different in each country</div></div>
+<div class="box sun"><h3>What exactly are we selling?</h3><p>Bulk antibiotic active ingredients, sold by the ton to medicine makers and priced per kg.</p>
+<p class="small">World data stops at 6 digits, so 294190 covers many different molecules. Duty and remedies are identical across the lines under it in every shortlisted market except China (0% to 6% by line), so the model works at HS6.</p>
+<p class="small">Not finished tablets or capsules: those are chapter 30 and a different business.</p></div></div></div>
+
+<div class="panel" id="p-edge"><h2>Step 2 · Do we have an edge?</h2>
+<div class="cols"><div class="box"><h3>Revealed comparative advantage</h3>
+<label class="f">India’s share of world 294190 exports (%)<input type="number" id="a1" value="7.703" step="0.01"></label>
+<label class="f">India’s share of all world exports (%)<input type="number" id="a2" value="1.848" step="0.01"></label>
+<p style="margin-top:12px">RCA = <span id="r1"></span> ÷ <span id="r2"></span> = <span class="huge" id="rca"></span></p>
+<p class="small">Above 1 means India is specialised in this product. India’s 2025 exports were $553M (4th in the world) but fell 13.6% from 2024.</p></div>
+<div class="box leaf"><h3>Price</h3><p>India’s unit value: <b>$121/kg</b>. World average: <b>$129.5/kg</b>, so India sells at <b>0.93×</b> the world price. China: $74/kg; Italy: $303; Belgium: $430.</p>
+<p class="small">Unit values mix many molecules, so gaps partly reflect product mix.</p></div>
+<div class="box sun"><h3>Rivals (export similarity)</h3><p><b>Italy 47.7</b> · <b>Belgium 46.0</b> · <b>China 44.8</b> (overlap of 4-digit export baskets, 2025). China is the volume giant, with 37.5% of world exports. Our defence: reliable quality and a price between China and Europe.</p></div></div></div>
+
+<div class="panel" id="p-markets"><h2>Step 3 · Score the markets</h2>
+<p class="small">Each criterion is scored 1 to 5 on written bands: size ($50M to $800M), growth (0% to 11% a year), price ($150 to $700 per kg), India’s share (2% to 20%), and access (fewer measures is better, minus a point for a trade remedy). Your weights decide the winner and are rescaled to 100%.</p>
+<div class="cols"><div class="box" id="wts"></div><div class="box leaf" id="wnote"></div></div>
+<div class="scroll box" style="margin-top:20px"><table id="sc"></table><p class="small" style="margin:8px 0 0">Click a row to see that market’s tariff and measures in step 6. India’s share here is India’s reported exports ÷ the market’s imports; step 6 shows the importer-reported share, which differs slightly (for example Italy 4.4% and 3.2%).</p></div></div>
+
+<div class="panel" id="p-volume"><h2>Step 4 · How much can we sell?</h2>
+<div class="cols"><div class="box"><h3>Bottom-up: what can we ship?</h3>
+<label class="f">Tons a week<input type="number" id="tpw" value="0.4" step="0.05" min="0"></label>
+<label class="f">Weeks of supply in year 1<input type="number" id="wks" value="44" min="0" max="52"></label>
+<label class="f">Plant capacity (tons a week)<input type="number" id="cap" value="0.6" step="0.05" min="0"></label>
+<p style="margin-top:12px">Volume: <span class="huge" id="vkg"></span></p></div>
+<div class="box"><h3>Top-down: is that realistic?</h3>
+<label class="f">Target share of imports (%)<input type="number" id="shr" value="0.3" step="0.05" min="0"></label>
+<p id="td" style="margin-top:12px"></p><p class="small">Under 0.1%: too timid. 0.1% to 1%: believable for a new entrant. Over 2%: cut the plan. Rule of thumb, not a standard.</p></div></div></div>
+
+<div class="panel" id="p-money"><h2>Step 5 · Money and risk</h2>
+<div class="cols"><div class="box"><h3>Price and costs (illustrative)</h3>
+<label class="f">Price (USD per kg)<input type="number" id="px" value="190" step="5" min="0"></label>
+<label class="f">Variable cost (USD per kg)<input type="number" id="vc" value="150" step="5" min="0"></label>
+<label class="f">Freight and insurance (USD per kg)<input type="number" id="frt" value="0.4" step="0.05" min="0"></label>
+<label class="f">Fixed costs (USD thousand a year)<input type="number" id="fc" value="300" step="25" min="0"></label>
+<p class="small" style="margin-top:8px">Price starts about 10% below India’s own 2025 price into Italy ($209/kg). Cost check: Orchid Pharma, an Indian antibiotic API maker, reported a 35% gross margin and a 12% EBITDA margin in FY26 (41% and 17% in FY25). Our base profit, before depreciation, interest and tax, is about 12% of revenue, in line with that.</p></div>
+<div class="box leaf"><h3>Margin and break-even</h3><p id="mb"></p></div></div>
+<div class="scroll box" style="margin-top:20px"><h3>Stress test</h3><table id="scen"></table>
+<p class="small">Delay: buyers take longer to qualify the plant, so 40% less volume. Price war: price 15% lower. Cape: ships divert around Africa, adding 12 days, 30% more freight and 10% a year cost of capital.</p></div></div>
+
+<div class="panel" id="p-access"><h2>Step 6 · Can we get in?</h2>
+<label class="f" style="max-width:360px">Market to inspect<select id="mk"></select></label>
+<div class="cols" style="margin-top:12px"><div class="box" id="acc"></div>
+<div class="box"><h3>Readiness checklist</h3><div id="chk"></div><p>Ready: <span class="out" id="rdy"></span></p></div></div>
+<div class="box" style="margin-top:20px"><h3>Send the cargo</h3><p class="small">Pick a destination, press Sail or drag the voyage slider. Close the Red Sea and the ship takes the long way round. Schematic route chart, not to scale; the cargo is your year-1 volume.</p>
+<div id="vchips" style="margin-bottom:8px"></div><div class="scroll"><svg class="voy" id="voy" viewBox="0 0 1000 420" role="img" aria-label="Route chart from India to the destination ports" style="min-width:600px;width:100%;display:block"></svg></div>
+<label class="f">Voyage<input type="range" id="vp" min="0" max="100" value="0"></label><p><button id="vsail">Sail</button> <button id="vcape" aria-pressed="false">Red Sea: open</button></p><p id="vinfo" aria-live="polite"></p></div>
+<div class="box sun" style="margin-top:20px"><h3>Route risk and fallback plan</h3>
+<p><b>Route:</b> an Indian west-coast port (for example Nhava Sheva) to an Italian port (for example Genoa), by sea through the Red Sea and Suez.</p>
+<p><b>Status, late November 2026:</b> most large lines are returning to Suez, but security is the constraint. A US maritime advisory of 23 September 2026 said Houthi attacks had resumed, and lines abandoned Suez once already in March 2026, so it can close again at short notice.</p>
+<p><b>Cost:</b> the global container index was about $4,389 per 40ft box in early November. On roughly 12 tons that is about $0.37/kg, under 0.2% of price. A Cape diversion adds 10 to 15 days. The risk is delay, not freight.</p>
+<p><b>Plan:</b> ship via Suez on lines already back; keep the Cape as fallback; hold 4 to 6 weeks of buffer stock near the buyer; air freight for urgent lots; war-risk insurance and clear delivery terms.</p></div></div>
+
+<p class="small" style="margin-top:28px">Built for Trade Analytics, Session 8. Sources: ITC Trade Map (HS 294190, 2025), Market Access Map (2026), Lloyd’s List Intelligence and Drewry (Nov 2026). Load size and the Cape uplift are assumptions. Measure counts understate real quality-compliance work for APIs: verify every rate in Market Access Map before quoting a buyer.</p>
+</div></div>
+<script>
+var M=[
+{n:"China",imp:525.7,g:6.9,uv:1184,sh:2.9,rk:6,tsh:3.9,m:93,rem:0,duty:"India 3.9% (preferential) · USA 6% · Italy 6%",top:["E100 import licensing (6)","B840 inspection (9)","A860 quarantine (2)"],note:"Duty varies by line: 0% to 6%. Main case is 2941909099."},
+{n:"Italy (EU)",imp:1101.2,g:-0.9,uv:431,sh:4.4,rk:8,tsh:3.2,m:5,rem:0,duty:"0% MFN for all exporters",top:["A420 hygienic practices in production (SPS)","B310 labelling (TBT)","E125 licensing for public health protection"],note:"India’s exports there grew 35% in 2025. Switzerland, Belgium and the Netherlands supply about 68%. Also listed: B330 packaging, E100 import licensing."},
+{n:"Viet Nam",imp:204.7,g:2.0,uv:203,sh:20.0,rk:2,tsh:22.9,m:50,rem:0,duty:"0% MFN for all exporters",top:["Measure types not collected (50 listed)"],note:"India is #2 behind China (68%), but India’s exports fell 20% in 2025."},
+{n:"Canada",imp:156.3,g:4.6,uv:112,sh:13.8,rk:4,tsh:14.6,m:24,rem:0,duty:"0% MFN for all exporters",top:["B810 registration or approval (1)","B820 testing (2)","A220 restricted substances (3)"],note:"India’s exports there rose 42% in 2025."},
+{n:"USA",imp:595.0,g:5.0,uv:230,sh:1.6,rk:5,tsh:2.9,m:41,rem:1,duty:"0% MFN for all exporters",top:["Section 232 pharma tariff (other duties, since 31 Jul 2026)"],note:"Generics and their ingredients were excluded when checked: confirm before relying on it. India’s exports halved in 2025."}];
+var C=["Size","Growth","Price","India share","Access"],W0=[30,20,15,15,20],W=W0.slice();
+var CK=["Plant has recent GMP inspection history","Product registered or dossier filed in the buyer’s market","Importer of record or licence holder agreed","Labels and packaging match destination rules","Samples sent and buyer audit scheduled"];
+function band(x,c){var b=1;c.forEach(function(t){if(x>=t)b++});return b}
+function acc(m){var s=m.m<=10?5:m.m<=30?4:m.m<=60?3:m.m<=90?2:1;return Math.max(1,s-m.rem)}
+M.forEach(function(m){m.s=[band(m.imp,[50,150,400,800]),band(m.g,[0,4,7,11]),band(m.uv,[150,250,400,700]),band(m.sh,[2,5,10,20]),acc(m)]});
+var $=function(i){return document.getElementById(i)},f=function(x,d){return x.toLocaleString("en-US",{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d==null?0:d})};
+var usd=function(x){var a=Math.abs(x),s=x<0?"−":"";return s+"$"+(a>=1e6?f(a/1e6,2)+"M":f(a/1e3,0)+"k")};
+function n(i){return Math.max(0,parseFloat($(i).value)||0)}
+var T=[["product","Product & code"],["edge","Prove the edge"],["markets","Pick the market"],["volume","How much"],["money","Money & risk"],["access","Can we get in?"]];
+$("tabs").innerHTML=T.map(function(t,i){return '<a href="#'+t[0]+'" data-t="'+t[0]+'"><i>'+(i+1)+'</i>'+t[1]+'</a>'}).join("");
+function route(){var h=(location.hash||"#product").slice(1);if(!T.some(function(t){return t[0]===h}))h="product";
+ T.forEach(function(t){$("p-"+t[0]).classList.toggle("on",t[0]===h)});
+ document.querySelectorAll("#tabs a").forEach(function(a){if(a.dataset.t===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+window.addEventListener("hashchange",route);route();
+$("wts").innerHTML=C.map(function(c,i){return '<label class="f">'+c+'<input type="range" min="0" max="60" value="'+W[i]+'" data-i="'+i+'"><b id="wv'+i+'" class="out">'+W[i]+'</b></label>'}).join("");
+document.querySelectorAll("#wts input").forEach(function(e){e.oninput=function(){W[+e.dataset.i]=+e.value;run()}});
+$("mk").innerHTML=M.map(function(m,i){return '<option value="'+i+'">'+m.n+'</option>'}).join("");$("mk").onchange=function(){sel=+this.value;run()};
+$("chk").innerHTML=CK.map(function(c,i){return '<label class="chk"><input type="checkbox" data-c="'+i+'">'+c+'</label>'}).join("");
+document.querySelectorAll("#chk input,input[type=number]").forEach(function(e){e.oninput=run;e.onchange=run});
+var sel=-1;$("sc").onclick=function(e){var r=e.target.closest("tr[data-i]");if(r){sel=+r.dataset.i;location.hash="access";run()}};
+function run(){
+ var tw=W.reduce(function(a,b){return a+b},0)||1;
+ C.forEach(function(c,i){$("wv"+i).textContent=f(W[i]/tw*100)+"%"});
+ M.forEach(function(m){m.t=m.s.reduce(function(a,s,i){return a+s*W[i]/tw},0)});
+ var R=M.slice().sort(function(a,b){return b.t-a.t}),ch=R[0];
+ $("sc").innerHTML='<tr><th>Market</th><th>Imports $M</th>'+C.map(function(c){return '<th>'+c+'</th>'}).join("")+'<th>Score</th></tr>'+R.map(function(m,i){return '<tr data-i="'+M.indexOf(m)+'"'+(i?'':' class="win"')+'><td>'+m.n+'</td><td>'+f(m.imp)+'</td>'+m.s.map(function(s){return '<td>'+s+'</td>'}).join("")+'<td><span class="bar"><i style="width:'+m.t/5*100+'%"></i></span> '+f(m.t,2)+'</td></tr>'}).join("");
+ $("wnote").innerHTML='<h3>Winner: '+ch.n+'</h3><p>Score '+f(ch.t,2)+', ahead of '+R[1].n+' ('+f(R[1].t,2)+'). Try growth-heavy, size-heavy and share-heavy weights to test how robust the choice is.</p>';
+ var a1=n("a1"),a2=n("a2"),rca=a2?a1/a2:0;$("r1").textContent=f(a1,2)+"%";$("r2").textContent=f(a2,2)+"%";$("rca").textContent=f(rca,2);
+ var tpw=n("tpw"),wk=n("wks"),cap=n("cap"),sh=n("shr"),px=n("px"),vc=n("vc")+n("frt"),fc=n("fc")*1000;
+ var kg=tpw*wk*1000,rev=kg*px,mg=px-vc,pr=kg*mg-fc,be=mg>0?fc/mg/1000:Infinity;
+ var tdRev=ch.imp*1e6*sh/100,tdT=px>0?tdRev/px/1000:0,gap=tdT?(kg/1000-tdT)/tdT*100:0,mshare=ch.imp?rev/(ch.imp*1e6)*100:0;
+ $("vkg").textContent=f(kg/1000,1)+" t"+(tpw>cap?" (over capacity)":"");
+ $("td").innerHTML=ch.n+' imports: <b>$'+f(ch.imp,1)+'M</b> · at '+sh+'%: <b>$'+f(tdRev/1e6,2)+'M</b> = <b>'+f(tdT,1)+' t</b>. Gap to bottom-up: <b class="'+(Math.abs(gap)>30?"bad":"good")+'">'+(gap>0?"+":"")+f(gap)+'%</b>. Our sales ÷ market = <b>'+f(mshare,2)+'%</b>.';
+ var sc=[["Base",1,1],["Qualification delay (volume −40%)",.6,1],["Price war (price −15%)",1,.85],["Both",.6,.85],["Cape diversion (+12 days)",1,1,n("frt")*.3+px*12/365*.1]],worst=Infinity;
+ $("scen").innerHTML='<tr><th>Scenario</th><th>Volume</th><th>Price/kg</th><th>Revenue</th><th>Profit</th><th>Break-even</th></tr>'+sc.map(function(s){var k=kg*s[1],p=px*s[2],m=p-vc-(s[3]||0),pf=k*m-fc,b=m>0?fc/m/1000:Infinity;worst=Math.min(worst,pf);return '<tr><td>'+s[0]+'</td><td>'+f(k/1000,1)+' t</td><td>$'+f(p,1)+'</td><td>'+usd(k*p)+'</td><td class="'+(pf<0?"bad":"good")+'">'+usd(pf)+'</td><td>'+(b===Infinity?"never":f(b,1)+" t")+'</td></tr>'}).join("");
+ $("mb").innerHTML='Price $'+f(px,1)+' − costs $'+f(vc,1)+' = margin <span class="huge">$'+f(mg,1)+'</span> per kg.<br>Break-even = fixed $'+f(fc/1000)+'k ÷ margin = <b>'+(be===Infinity?"never":f(be,1)+" t")+'</b> ('+(be===Infinity||!kg?"–":f(be*1000/kg*100)+"%")+' of the plan). Profit: <b class="'+(pr<0?"bad":"good")+'">'+usd(pr)+'</b>.';
+ var v=sel>=0?M[sel]:ch;$("mk").value=M.indexOf(v);
+ $("acc").innerHTML='<h3>'+v.n+'</h3><p>India is #'+v.rk+' supplier with a '+v.tsh+'% share (importer-reported). '+v.note+'</p><p><b>Duty:</b> '+v.duty+'<br><b>Non-tariff measures:</b> '+v.m+'<br><b>Trade remedies:</b> '+(v.rem?"Yes":"None")+'</p><p><b>Measures that matter most:</b><br>'+v.top.map(function(t){return '<span class="chip">'+t+'</span>'}).join("")+'</p>';
+ var ck=document.querySelectorAll("#chk input:checked").length,rd=Math.round(ck/CK.length*100);$("rdy").textContent=rd+"%";
+ $("pillfill").style.width=rd+"%";$("pill").setAttribute("aria-label","Ready for the border: "+rd+"%");
+ var L=[["Ship to",ch.n,""],["Edge (RCA · price)",f(rca,2)+" · 0.93×",""],["Volume",f(kg/1000,1)+" t","big"],["Export revenue",usd(rev),"big"],["Profit (base)",usd(pr),pr<0?"bad":""],["Break-even",be===Infinity?"never":f(be,1)+" t",""],["Worst-case profit",usd(worst),worst<0?"bad":""],["Ready for the border",rd+"%",rd<60?"bad":""]];
+ $("lab").innerHTML=L.map(function(l){return '<div class="kv"><span>'+l[0]+'</span><b class="'+l[2]+'">'+l[1]+'</b></div>'}).join("");
+}
+run();
+(function(){
+var P=function(a){return[(a[0]+90)/220*1000,(55-a[1])/95*420]};
+function D(pts){var p=pts.map(P),d="M"+p[0][0]+" "+p[0][1];for(var i=0;i<p.length-1;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=" C"+(b[0]+(c[0]-a[0])/6)+" "+(b[1]+(c[1]-a[1])/6)+" "+(c[0]-(e[0]-b[0])/6)+" "+(c[1]-(e[1]-b[1])/6)+" "+c[0]+" "+c[1]}return d}
+var IN=[72.9,19],SU=[IN,[62,14],[51,12.2],[43.3,12.7],[38,20],[33,28.5],[32.5,31.2],[22,33.8]],CP=[IN,[66,6],[55,-12],[38,-28],[20,-35.5],[8,-26],[-2,-5],[-14,12]],MA=[IN,[78,8],[88,5.5],[98,5.5],[101,2.8],[104,1.2]];
+var DS=[{n:"Italy",p:"Genoa",at:[8.9,44.4],s:SU.concat([[12,37],[8.9,44.4]]),c:CP.concat([[-17,28],[-9.5,36],[-5.6,36],[3,38.5],[8.9,44.4]]),h:"the Red Sea and Suez Canal"},
+{n:"China",p:"Shanghai",at:[121.8,31.2],s:MA.concat([[108,6],[112,14],[118,21],[122,28],[121.8,31.2]]),h:"the Strait of Malacca"},
+{n:"Viet Nam",p:"Cai Mep",at:[107.2,10.4],s:MA.concat([[106,8],[107.2,10.4]]),h:"the Strait of Malacca"},
+{n:"Canada",p:"Halifax",at:[-63.6,44.6],s:SU.concat([[8,37.5],[-5.6,36],[-15,38],[-35,41],[-50,44],[-63.6,44.6]]),c:CP.concat([[-25,25],[-45,35],[-63.6,44.6]]),h:"the Red Sea, Suez Canal and Gibraltar"},
+{n:"USA",p:"New York",at:[-74,40.7],s:SU.concat([[8,37.5],[-5.6,36],[-15,38],[-35,40],[-55,40.5],[-74,40.7]]),c:CP.concat([[-25,25],[-50,34],[-74,40.7]]),h:"the Red Sea, Suez Canal and Gibraltar"}];
+var HB=[["Bab el-Mandeb",[43.3,12.7],1],["Suez",[32.5,30.5],1],["Malacca",[100.8,3.2],0],["Gibraltar",[-5.6,36],0],["Cape of Good Hope",[18.5,-34.5],0]];
+var cur=0,cape=false,t=0,raf=0,L=1,svg=$("voy"),g='<rect class="ocean" width="1000" height="420" rx="10"/>',i;
+for(i=-60;i<=120;i+=30){var x=P([i,0])[0];g+='<path class="gl" d="M'+x+' 0V420"/>'}
+[30,0,-30].forEach(function(la){var y=P([0,la])[1];g+='<path class="gl" d="M0 '+y+'H1000"/>'});
+g+='<path class="rt" id="vr"/><path class="dn" id="vd"/>';
+HB.forEach(function(h,k){var q=P(h[1]);g+='<path class="hb" id="hb'+k+'" d="M'+q[0]+' '+(q[1]-9)+'l9 9l-9 9l-9 -9z"/><text class="m" x="'+(q[0]+14)+'" y="'+(q[1]+22)+'">'+h[0]+'</text>'});
+var ip=P(IN);g+='<circle class="pt on" cx="'+ip[0]+'" cy="'+ip[1]+'" r="9"/><text x="'+(ip[0]+14)+'" y="'+(ip[1]-12)+'">Nhava Sheva, India</text>';
+DS.forEach(function(d,k){var q=P(d.at),r=q[0]>900;g+='<circle class="pt" id="pt'+k+'" cx="'+q[0]+'" cy="'+q[1]+'" r="8"/><text'+(r?' text-anchor="end"':'')+' x="'+(q[0]+(r?-14:14))+'" y="'+(q[1]-10)+'">'+d.p+'</text>'});
+g+='<g id="vs"><path d="M-17 0H17L12 10H-13Z" style="fill:var(--ink)"/><rect x="-12" y="-9" width="8" height="9" style="fill:#ffb71b"/><rect x="-3" y="-9" width="8" height="9" style="fill:var(--leaf)"/><rect x="6" y="-16" width="8" height="16" style="fill:var(--red)"/></g>';
+svg.innerHTML=g;
+var rt=$("vr"),dn=$("vd"),sh=$("vs");
+$("vchips").innerHTML=DS.map(function(d,k){return '<button class="chip" data-k="'+k+'" aria-pressed="'+(k===cur)+'">'+d.n+'</button>'}).join(" ");
+function info(){var d=DS[cur],kg=n("tpw")*n("wks")*1000,px=n("px"),ex=n("frt")*.3+px*12/365*.1,u=cape&&d.c,s;
+ if(u)s='Round the Cape of Good Hope: <b>+12 days</b> (the typical detour is 10 to 15), about $'+f(ex,2)+'/kg more, so this cargo earns <b class="bad">'+usd(-kg*ex)+'</b> in profit.';
+ else s='Via '+d.h+'. '+(d.c?(cape?'':'Open for now: most large lines are back on Suez.'):'This route skips the Red Sea, so a closure does not touch it.');
+ $("vinfo").innerHTML='<b>India to '+d.p+', '+d.n+'</b><br>'+s+'<br>'+(t>=1?'Docked: '+f(kg/1000,1)+' t unloaded, worth '+usd(kg*px)+'.':'At sea: '+Math.round(t*100)+'% of the voyage, carrying '+f(kg/1000,1)+' t worth '+usd(kg*px)+'.')}
+function setT(v){t=Math.max(0,Math.min(1,v));var len=L*t,p=rt.getPointAtLength(len),q=rt.getPointAtLength(Math.min(L,len+3)),r=rt.getPointAtLength(Math.max(0,len-3));sh.setAttribute("transform","translate("+p.x+" "+p.y+") scale("+(q.x<r.x?-1:1)+" 1)");dn.setAttribute("stroke-dasharray",len+" "+L);$("vp").value=Math.round(t*100);info()}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0}
+function route(){var d=DS[cur],pts=cape&&d.c?d.c:d.s;rt.setAttribute("d",D(pts));dn.setAttribute("d",D(pts));L=rt.getTotalLength();DS.forEach(function(x,k){$("pt"+k).setAttribute("class","pt"+(k===cur?" on":""))});HB.forEach(function(h,k){$("hb"+k).setAttribute("class","hb"+(cape&&h[2]?" x":""))});document.querySelectorAll("#vchips button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.k===cur)});setT(t)}
+function sail(){stop();if(matchMedia("(prefers-reduced-motion: reduce)").matches){setT(1);return}var st=null,t0=t>=1?0:t;(function fr(ts){if(st===null)st=ts;var v=t0+(ts-st)/7000;setT(v);if(v<1)raf=requestAnimationFrame(fr);else raf=0})(performance.now())}
+$("vchips").onclick=function(e){var b=e.target.closest("button");if(b){stop();cur=+b.dataset.k;t=0;route();sail()}};
+$("vsail").onclick=sail;
+$("vcape").onclick=function(){cape=!cape;this.setAttribute("aria-pressed",cape);this.textContent="Red Sea: "+(cape?"closed":"open");stop();route()};
+$("vp").oninput=function(){stop();setT(this.value/100)};
+document.addEventListener("input",function(e){if(e.target.type==="number")info()});
+route();
+})();
+</script></body></html>
